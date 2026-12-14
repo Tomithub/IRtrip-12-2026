@@ -115,6 +115,7 @@ tr[data-go] td:last-child{color:var(--accent);font-weight:600;cursor:pointer}
 
 .pin{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;
   font:600 11px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.leaflet-tile-pane{filter:grayscale(.85) contrast(.95) brightness(1.04)}
 .leaflet-popup-content-wrapper{border-radius:10px}
 .leaflet-popup-content{font:13px/1.45 Inter,sans-serif;margin:10px 12px}
 .leaflet-popup-content a{color:var(--accent);font-weight:600}
@@ -461,8 +462,8 @@ function buildMap(id){
   const el = document.getElementById("map-" + id);
   if (!el || maps[id] || typeof L === "undefined") return;
   const m = L.map(el, {scrollWheelZoom:false, attributionControl:true});
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    {subdomains:"abcd", maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(m);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
   const all = [];
   const add = (d, ov) => {
     const line = [];
