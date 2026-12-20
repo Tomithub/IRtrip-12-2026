@@ -139,8 +139,8 @@ footer{color:var(--faint);font-size:12px;padding:0 0 calc(env(safe-area-inset-bo
 --------------------------------------------------------- */
 const STAYS = {
   dublin:   { name:"Mespil Hotel", q:"Mespil Hotel, Mespil Road, Dublin", lat:53.3340, lng:-6.2468, note:"Fri 18 – Wed 23. Base in Dublin.", booked:true },
-  galway:   { name:"Galway – to be booked", q:"Eyre Square, Galway", lat:53.2743, lng:-9.0490, note:"Sun 20, 1 night. Needs parking." },
-  westport: { name:"Westport – to be booked", q:"The Octagon, Westport", lat:53.8001, lng:-9.5196, note:"Mon 21, 1 night. Needs parking." }
+  galway:   { name:"Menlo Park Hotel", q:"Menlo Park Hotel, Galway", lat:53.2862, lng:-9.0478, note:"Sun 20, 1 night. Headford Road.", booked:true },
+  westport: { name:"The Grace Westport", q:"The Grace Westport", lat:53.8001, lng:-9.5196, note:"Mon 21, 1 night.", booked:true }
 };
 
 const DAYS = [
@@ -202,76 +202,67 @@ const DAYS = [
 },
 {
   id:"sun", w:"Sun", d:"20", n:3, color:"#1d4ed8", mode:"driving",
-  date:"Sunday 20 December", title:"Cliffs of Moher, the Burren, Galway",
-  lead:"Early start straight to the west coast. Midday at the Cliffs, lunch in Doolin, the Burren coast road in the afternoon light, and the night in Galway.",
-  meta:["Car","About 4 h 45 driving","Sunrise 08:52","Sunset 16:25","Night in Galway"],
+  date:"Sunday 20 December", title:"Cliffs of Moher and Galway",
+  lead:"Late start from Dublin, so the day became the drive west, the Cliffs in the last light, and dinner and pubs in Galway. The Burren coast road was skipped.",
+  meta:["Car","About 4 h 30 driving","Sunset 16:25","Night in Galway"],
   routes:[
-    {t:"Airport to Cliffs of Moher", s:"M50, M7, M18. About 3 h", mode:"driving",
+    {t:"Dublin to Cliffs of Moher", s:"M50, M7, M18. About 3 h", mode:"driving",
      origin:"Dublin Airport Car Hire Centre", dest:"Cliffs of Moher Visitor Centre"},
-    {t:"Coast road to Galway", s:"Doolin, Fanore, Dunguaire. About 1 h 45", mode:"driving",
-     origin:"Cliffs of Moher Visitor Centre", way:["Doolin, County Clare","Fanore Beach, County Clare","Dunguaire Castle, Kinvara"], dest:"@galway"}],
+    {t:"Cliffs of Moher to Galway", s:"About 1 h 30", mode:"driving",
+     origin:"Cliffs of Moher Visitor Centre", dest:"@galway"}],
   stops:[
-    {t:"07:30", k:"Car", title:"Pick up rental car", q:"Dublin Airport Car Hire Centre", lat:53.4280, lng:-6.2400,
-     desc:"Taxi from the hotel, about 25 min. Airport desks are open on Sundays, most city branches aren't."},
-    {t:"08:00", k:"Drive", title:"Drive to County Clare", q:"Cliffs of Moher Visitor Centre",
-     desc:"About 3 h via Limerick, Ennis and Lahinch. Coffee and fuel at a motorway service station."},
-    {t:"11:15", k:"Nature", title:"Cliffs of Moher", q:"Cliffs of Moher Visitor Centre", lat:52.9715, lng:-9.4245, book:true,
-     desc:"Online ticket includes parking. Walk north to O'Brien's Tower and south along the cliff path, where it's quieter. Allow 2 h. It will be windy."},
-    {t:"13:30", k:"Lunch · Pub", title:"Gus O'Connor's, Doolin", q:"Gus O'Connor's Pub, Doolin", lat:53.0162, lng:-9.4043,
-     desc:"Seafood chowder and fish. 10 min from the Cliffs. Doonagore Castle is just above the village."},
-    {t:"14:45", k:"Scenic drive", title:"Burren coast road", q:"Fanore Beach, County Clare", lat:53.1175, lng:-9.2870,
-     desc:"R477 past Fanore beach and Black Head. Bare limestone on one side, the Atlantic on the other. Plenty of pull-ins."},
-    {t:"16:15", k:"Scenic", title:"Dunguaire Castle, Kinvara", q:"Dunguaire Castle, Kinvara", lat:53.1416, lng:-8.9268,
-     desc:"Tower house on the bay, around sunset."},
-    {t:"17:00", k:"Hotel", title:"Galway", q:"@galway", lat:"@galway",
-     desc:"Check in and park. The car stays here until morning."},
-    {t:"18:00", k:"Market", title:"Christmas market, Eyre Square", q:"Eyre Square, Galway", lat:53.2743, lng:-9.0490,
-     desc:"Usually runs until a few days before Christmas."},
-    {t:"19:00", k:"Dinner · Irish", title:"Ard Bia at Nimmos", q:"Ard Bia at Nimmos, Galway", lat:53.2697, lng:-9.0539, book:true,
-     desc:"Next to the Spanish Arch. Local, seasonal."},
-    {t:"21:00", k:"Pubs", title:"Tigh Neachtain, The Salt House, The Crane", q:"Tigh Neachtain, Cross Street, Galway", lat:53.2714, lng:-9.0540,
-     desc:"Tigh Neachtain is the old one on Cross Street. The Salt House pours Galway Bay Brewery beers. The Crane Bar has trad sessions upstairs.",
-     or:{title:"The Salt House", q:"The Salt House pub, Galway", txt:"craft beer"}}
+    {t:"", k:"Car", title:"Pick up rental car", q:"Dublin Airport Car Hire Centre", lat:53.4280, lng:-6.2400,
+     desc:"Dublin Airport."},
+    {t:"15:50", k:"Nature", title:"Cliffs of Moher", q:"Cliffs of Moher Visitor Centre", lat:52.9715, lng:-9.4245,
+     desc:"Arrived at dusk."},
+    {t:"", k:"Dinner · Seafood", title:"Hooked", q:"Hooked restaurant, Henry Street, Galway", lat:53.2706, lng:-9.0590, mode:"walking",
+     desc:"Henry Street, west of the river."},
+    {t:"", k:"Pub", title:"The Salt House", q:"The Salt House pub, Galway", lat:53.2703, lng:-9.0573, mode:"walking",
+     desc:"2 min from Hooked. Galway Bay Brewery beers. Driver on 0.0.",
+     or:{title:"The Crane Bar", q:"The Crane Bar, Sea Road, Galway", txt:"trad sessions upstairs, 5 min walk"}},
+    {t:"", k:"Hotel", title:"Menlo Park Hotel", q:"@galway", lat:"@galway",
+     desc:"Headford Road, about 10 min drive from the centre."}
   ],
-  notes:["Drinks start once the car is parked in Galway.",
-         "Coast roads in Clare are narrow. Daylight ends around 16:25."]
+  notes:["Lesson for the next days: leave on time and book dinner in advance."]
 },
 {
   id:"mon", w:"Mon", d:"21", n:4, color:"#7e22ce", mode:"driving",
-  date:"Monday 21 December", title:"Connemara to Westport",
-  lead:"The best scenery of the trip. Lakes and bog through Connemara, Kylemore Abbey, Ireland's only fjord at Killary Harbour, the empty Doolough valley, and the night in Westport.",
-  meta:["Car","About 3 h driving, many stops","Sunrise 08:56","Sunset 16:20","Night in Westport"],
+  date:"Monday 21 December", title:"Connemara, Sky Road, Westport",
+  lead:"The scenic day. Across Connemara to Clifden, the Sky Road above the Atlantic, Kylemore Abbey, the Killary fjord and the Doolough valley, then the night in Westport.",
+  meta:["Car","About 4 h driving, many stops","Sunrise 08:56","Sunset 16:20","Leave by 08:45"],
   routes:[
-    {t:"Galway to Kylemore Abbey", s:"Oughterard, Lough Inagh valley. About 1 h 30", mode:"driving",
-     origin:"@galway", way:["Oughterard","Lough Inagh, Connemara"], dest:"Kylemore Abbey"},
+    {t:"Galway to Kylemore via Sky Road", s:"Oughterard, Clifden, Sky Road. About 2 h", mode:"driving",
+     origin:"@galway", way:["Clifden","Sky Road, Clifden"], dest:"Kylemore Abbey"},
     {t:"Kylemore to Westport", s:"Killary Harbour, Doolough valley. About 1 h 30", mode:"driving",
      origin:"Kylemore Abbey", way:["Aasleagh Falls","Doo Lough, County Mayo","Louisburgh"], dest:"@westport"}],
   stops:[
-    {t:"08:45", k:"Coffee", title:"Coffeewerk + Press", q:"Coffeewerk + Press, Quay Street, Galway", lat:53.2717, lng:-9.0531, mode:"walking",
-     desc:"Quay Street, Latin Quarter. Then a short walk to the Spanish Arch before checking out."},
-    {t:"09:45", k:"Drive", title:"Oughterard and Lough Corrib", q:"Oughterard", lat:53.4290, lng:-9.3190,
-     desc:"Out of Galway on the N59. Connemara starts here."},
-    {t:"10:30", k:"Scenic drive", title:"Lough Inagh valley", q:"Lough Inagh, Connemara", lat:53.5130, lng:-9.7350,
-     desc:"R344 between the Twelve Bens and the Maumturks. Stop at the lay-bys. Connemara ponies and sheep on the road."},
-    {t:"11:15", k:"Sight · Lunch", title:"Kylemore Abbey", q:"Kylemore Abbey", lat:53.5615, lng:-9.8890,
-     desc:"Abbey on the lake, walk to the Gothic church. Early lunch at the café on site. About 1 h 30. Check winter opening."},
-    {t:"13:15", k:"Scenic", title:"Killary Harbour, Leenaun", q:"Leenaun, Killary Harbour", lat:53.5950, lng:-9.6950,
+    {t:"08:45", k:"Hotel", title:"Leave Menlo Park Hotel", q:"@galway", lat:"@galway",
+     desc:"Take the N59 west through Oughterard and Recess. The Twelve Bens come into view after Maam Cross."},
+    {t:"10:15", k:"Coffee", title:"Coffee in Clifden", q:"coffee Clifden", lat:53.4890, lng:-10.0190,
+     desc:"Main Street, before the Sky Road."},
+    {t:"10:45", k:"Scenic drive", title:"Sky Road", q:"Sky Road, Clifden", lat:53.4960, lng:-10.0800,
+     desc:"Narrow loop high above the Atlantic, with islands and bays below. Stop at the upper viewpoint. About 45 min."},
+    {t:"11:30", k:"Castle", title:"Clifden Castle", q:"Clifden Castle", lat:53.4930, lng:-10.0440,
+     desc:"Ruined castle by the sea, short walk from the Sky Road gate."},
+    {t:"12:15", k:"Sight · Lunch", title:"Kylemore Abbey", q:"Kylemore Abbey", lat:53.5615, lng:-9.8890,
+     desc:"Abbey on the lake and the Gothic church. Lunch at the café on site. About 1 h 15. Check winter opening."},
+    {t:"13:45", k:"Scenic", title:"Killary Harbour, Leenaun", q:"Leenaun, Killary Harbour", lat:53.5950, lng:-9.6950,
      desc:"16 km fjord between steep mountains."},
-    {t:"13:40", k:"Scenic", title:"Aasleagh Falls", q:"Aasleagh Falls", lat:53.6180, lng:-9.6700,
+    {t:"14:10", k:"Scenic", title:"Aasleagh Falls", q:"Aasleagh Falls", lat:53.6180, lng:-9.6700,
      desc:"Short stop at the head of the fjord."},
-    {t:"14:10", k:"Scenic drive", title:"Doolough valley", q:"Doo Lough, County Mayo", lat:53.6650, lng:-9.7740,
-     desc:"R335. Long dark lake, no houses, mountains on both sides. One of the emptiest roads in Ireland."},
-    {t:"15:10", k:"Viewpoint", title:"Croagh Patrick from Murrisk", q:"Croagh Patrick car park, Murrisk", lat:53.7780, lng:-9.6360,
-     desc:"The holy mountain over Clew Bay, just before Westport. Photo stop around sunset."},
-    {t:"15:45", k:"Hotel", title:"Westport", q:"@westport", lat:"@westport",
-     desc:"Check in and park. Walk along the river and around the Octagon."},
+    {t:"14:30", k:"Scenic drive", title:"Doolough valley", q:"Doo Lough, County Mayo", lat:53.6650, lng:-9.7740,
+     desc:"R335. Long dark lake, no houses, mountains on both sides."},
+    {t:"15:30", k:"Viewpoint", title:"Croagh Patrick from Murrisk", q:"Croagh Patrick car park, Murrisk", lat:53.7780, lng:-9.6360,
+     desc:"The holy mountain over Clew Bay, around sunset."},
+    {t:"16:00", k:"Hotel", title:"The Grace Westport", q:"@westport", lat:"@westport",
+     desc:"Check in and park. Drinks from here."},
     {t:"19:00", k:"Dinner · Seafood", title:"An Port Mór", q:"An Port Mór restaurant, Westport", lat:53.8005, lng:-9.5212, book:true,
-     desc:"Small, well-regarded place in the centre. West coast seafood and lamb."},
+     desc:"Small and popular. Book tonight."},
     {t:"21:00", k:"Pub · Live music", title:"Matt Molloy's", q:"Matt Molloy's pub, Westport", lat:53.7997, lng:-9.5205,
-     desc:"Bridge Street. Trad sessions most nights in the back room."}
+     desc:"Bridge Street. Trad sessions in the back room."}
   ],
-  notes:["Lunch is at Kylemore. There isn't much open on the road after that in winter.",
-         "Most of the day is short drives between stops. Nothing is longer than about 40 min."]
+  notes:["If running late, skip Clifden Castle first, then Aasleagh Falls. Keep Doolough in daylight.",
+         "Lunch at Kylemore. Little is open on the road after that in winter."]
 },
 {
   id:"tue", w:"Tue", d:"22", n:5, color:"#15803d", mode:"driving",
@@ -338,7 +329,8 @@ const DAYS = [
 const WISHLIST = [
   ["Cliffs of Moher","Sun 20","sun"],
   ["Galway","Sun 20 – Mon 21","sun"],
-  ["Connemara and Westport","Mon 21","mon"],
+  ["Connemara, Sky Road, Westport","Mon 21","mon"],
+  ["Burren coast road","Missed","cut"],
   ["Downpatrick Head","Dropped","cut"],
   ["Deer, Phoenix Park","Tue 22","tue"],
   ["Howth Cliff Walk (Green Route)","Wed 23","wed"],
@@ -360,7 +352,7 @@ const INFO = [
     "Full-to-full fuel. Check that M50 tolls are handled by the rental company. The M4 toll near Enfield takes cards."]],
   ["Parking",[
     "Mespil Hotel: only Tuesday night. Ask about parking and reserve a space if possible. Otherwise use a nearby multistorey car park.",
-    "Galway and Westport: book places with their own parking."]],
+    "Menlo Park Hotel and The Grace Westport: parking at the hotel."]],
   ["Drinking and driving",[
     "The limit in Ireland is 0.5‰, or 0.2‰ for novice drivers. One pint can be enough to go over, so the driver doesn't drink.",
     "Every evening is car-free: Sunday in Galway and Monday in Westport start after parking. Tuesday the car is parked by 13:00.",
@@ -369,7 +361,7 @@ const INFO = [
     "Roughly 08:50 to 16:20 in the west. The scenic parts are in daylight, the motorway drives at the edges of the day."]],
   ["Book ahead",[
     "Book of Kells, Guinness Storehouse, Cliffs of Moher (ticket includes parking).",
-    "Nightmarket, Pig's Ear, Terra Madre, Ard Bia, An Port Mór, Pickle, Octopussy's.",
+    "An Port Mór (Mon), Pickle (Tue), Octopussy's (Wed).",
     "Check Kylemore Abbey's winter opening days."]],
   ["Dropped",[
     "Downpatrick Head: 1 h 10 north of Westport. Possible on Tuesday morning, but it would push the Dublin arrival to mid-afternoon and the deer into the dark.",
